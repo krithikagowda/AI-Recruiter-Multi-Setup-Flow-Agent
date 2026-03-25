@@ -1,0 +1,5 @@
+Name: Priya Singh
+Skills: React, Node.js
+Experience: 2 years
+Projects: Freelance work
+Note: Changed jobs frequently
