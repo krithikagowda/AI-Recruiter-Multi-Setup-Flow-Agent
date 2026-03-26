@@ -1,0 +1,5 @@
+groq
+python-dotenv
+pdfplumber
+# Word resumes (uncomment when you enable .docx in agent.py):
+# python-docx

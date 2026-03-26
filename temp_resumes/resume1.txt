@@ -1,0 +1,4 @@
+Name: Rahul Sharma
+Skills: React, Next.js, TypeScript
+Experience: 3 years
+Projects: Built scalable SaaS dashboard

@@ -1,22 +1,28 @@
+from pathlib import Path
+
 import pdfplumber
-from docx import Document
 
-def load_resume(file_path):
 
-    if file_path.endswith(".txt"):
-        with open(file_path, "r") as f:
+def load_resume(file_path: str) -> str:
+    ext = Path(file_path).suffix.lower()
+
+    if ext == ".txt":
+        with open(file_path, "r", encoding="utf-8", errors="replace") as f:
             return f.read()
 
-    elif file_path.endswith(".pdf"):
-        text = ""
+    if ext == ".pdf":
+        parts: list[str] = []
         with pdfplumber.open(file_path) as pdf:
             for page in pdf.pages:
-                text += page.extract_text() or ""
-        return text
+                chunk = page.extract_text()
+                if chunk:
+                    parts.append(chunk.strip())
+        return "\n\n".join(parts).strip()
 
-    elif file_path.endswith(".docx"):
+    if ext == ".docx":
+        from docx import Document
+
         doc = Document(file_path)
-        return "\n".join([p.text for p in doc.paragraphs])
+        return "\n".join(p.text for p in doc.paragraphs if p.text).strip()
 
-    else:
-        return ""
+    return ""
