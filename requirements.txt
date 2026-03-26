@@ -1,5 +1,7 @@
-groq
-python-dotenv
-pdfplumber
-# Word resumes (uncomment when you enable .docx in agent.py):
+streamlit>=1.31.0
+groq>=1.0.0
+python-dotenv>=1.0.0
+pdfplumber>=0.11.0s
+
+# Word resumes (uncomment when you enable .docx in the app):
 # python-docx
